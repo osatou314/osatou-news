@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="logo.png">
+<title>OSATOU NEWS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: masthead + lead story with latest-posts rail, in-feed ad row, compose view that turns an X post into an article */
+:root{
+  --bg:#EEF0F3; --surface:#FFFFFF; --ink:#12161C; --muted:#5B6573; --line:#D5DAE0;
+  --accent:#2447F5; --accent-ink:#FFFFFF; --ad:#E3E6EB;
+  --font-body:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --font-display:"Space Grotesk","Noto Sans JP",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1116; --surface:#161B22; --ink:#E8ECF1; --muted:#94A0AF; --line:#2A313B;
+  --accent:#8AA0FF; --accent-ink:#0E1116; --ad:#1D232C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1116; --surface:#161B22; --ink:#E8ECF1; --muted:#94A0AF; --line:#2A313B;
+  --accent:#8AA0FF; --accent-ink:#0E1116; --ad:#1D232C; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.8;margin:0;
+  padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* masthead */
+.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 14px;border-bottom:2px solid var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:clamp(24px,7vw,34px);letter-spacing:.06em;line-height:1;flex-wrap:wrap}
+.logo .mark{width:48px;height:48px;border-radius:50%;flex:none;object-fit:cover;border:2px solid var(--ink);background:#bfeaf3}
+.logo .sub{font-family:var(--font-body);font-size:12px;font-weight:500;letter-spacing:0;color:var(--muted);align-self:flex-end;padding-bottom:3px}
+.date{font-family:var(--font-display);font-size:13px;color:var(--muted);letter-spacing:.04em}
+nav{display:flex;gap:4px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto}
+nav a,nav button{padding:4px 12px;font-size:14px;font-weight:500;border:0;background:none;cursor:pointer;border-radius:4px;white-space:nowrap}
+nav a:hover,nav button:hover{background:var(--surface)}
+nav .cta{margin-left:auto;background:var(--accent);color:var(--accent-ink);font-weight:700}
+nav .cta:hover{background:var(--accent);opacity:.9}
+
+.tag{display:inline-block;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.meta{font-size:13px;color:var(--muted)}
+
+/* X post card */
+.xpost{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:8px}
+.xpost .who{display:flex;align-items:center;gap:10px;font-size:14px}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;flex:none}
+.xpost .who b{display:block;line-height:1.2}
+.xpost .who span{color:var(--muted);font-size:13px}
+.xpost .x{margin-left:auto;font-family:var(--font-display);font-weight:700;font-size:18px}
+.xpost p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.xpost time{font-size:12px;color:var(--muted)}
+
+/* labels, schedule */
+.badge{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;padding:0 6px;border-radius:3px;border:1px solid var(--accent);color:var(--accent);vertical-align:middle;letter-spacing:0;text-transform:none}
+.next{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.next .lbl{font-family:var(--font-display);font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.next .nm{font-weight:700;font-size:18px}
+.count{font-family:var(--font-display);font-weight:700;font-size:34px;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1}
+.day{margin-top:24px}
+.day h3{font-size:14px;margin:0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .tm{font-family:var(--font-display);font-weight:700;font-variant-numeric:tabular-nums}
+.row .ty{font-size:12px;color:var(--muted)}
+.row.past{opacity:.5}
+
+/* ads */
+.ad{background:var(--ad);border:1px dashed var(--muted);border-radius:6px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px;padding:12px;line-height:1.5}
+.ad b{display:block;font-family:var(--font-display);letter-spacing:.12em;font-size:11px}
+.ad.leader{min-height:90px;margin:28px 0}
+.ad.rect{min-height:250px}
+.ad.feed{min-height:110px}
+
+/* home */
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}
+.lead h1{font-size:clamp(26px,4.4vw,42px);line-height:1.3;font-weight:900;margin:8px 0 12px;text-wrap:balance}
+.lead .deck{color:var(--muted);margin:0 0 16px}
+.lead .xpost{margin-top:8px}
+.rail{display:grid;gap:20px;align-content:start}
+.rail h2,.sec h2{font-family:var(--font-display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 4px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.latest{list-style:none;margin:0;padding:0}
+.latest li{border-bottom:1px solid var(--line)}
+.latest a{display:grid;gap:2px;padding:12px 0}
+.latest a:hover .t{color:var(--accent);text-decoration:underline}
+.latest .t{font-weight:700;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
+.card:hover{border-color:var(--accent)}
+.card h3{margin:0;font-size:18px;line-height:1.5}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.sec{margin-top:36px}
+.sec h2{margin-bottom:16px}
+
+/* article */
+.article{max-width:720px;margin:0 auto}
+.article h1{font-size:clamp(26px,4.2vw,38px);line-height:1.35;font-weight:900;margin:8px 0 12px;text-wrap:balance}
+.article .body p{margin:0 0 1.2em}
+.article .xpost{margin:20px 0}
+.back{display:inline-block;margin-bottom:12px;font-size:14px;color:var(--muted)}
+.back:hover{color:var(--accent)}
+.sample{display:inline-block;margin-left:8px;font-size:11px;border:1px solid var(--line);padding:0 6px;border-radius:3px;color:var(--muted)}
+
+/* compose */
+.compose{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:start}
+.form{display:grid;gap:14px}
+.form label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.form input,.form textarea,.form select{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-weight:400;width:100%}
+.form textarea{min-height:120px;resize:vertical;line-height:1.7}
+.form .hint{font-size:12px;color:var(--muted);font-weight:400}
+.preview{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.preview .label{font-family:var(--font-display);font-size:11px;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+h2.pg{font-size:22px;margin:0 0 16px}
+
+footer{margin-top:56px;padding-top:16px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+
+@media (max-width:820px){.top,.compose{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+</style>
+<style>html{color-scheme:light}:root[data-theme="dark"],:root{}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <a href="#" class="logo" aria-label="OSATOU NEWS トップへ">
+      <img class="mark" src="logo.png" width="48" height="48" alt="">
+      <span>OSATOU NEWS</span><span class="sub">Apex Legends 情報</span>
+    </a>
+    <div class="date" id="today"></div>
+  </header>
+  <nav aria-label="カテゴリ">
+    <a href="#">TOP</a>
+    <a href="#cat-leak">リーク/噂</a>
+    <a href="#cat-comp">競技</a>
+    <a href="#schedule">スケジュール</a>
+    <a href="#compose" class="cta">Xの投稿を記事にする</a>
+  </nav>
+
+  <main id="view"></main>
+
+  <footer>
+    <span>© 2026 OSATOU NEWS</span>
+    <span>「サンプル」と表示のない記事は、@Osatou_Apex の投稿をもとにしています。</span>
+  </footer>
+</div>
+
+<script>
+var ME = {name:"OSATOU NEWS編集部", handle:"@sample_news"};
+
+var ARTICLES = [
+  {"id": "a0", "cat": "リーク/噂", "status": "未確認情報", "date": "2026.12.06 22:20", "handle": "@Osatou_Apex", "name": "Osatou_Apex", "sample": false, "title": "S31スプリット2の調整は1月に延期か。札幌ALGSはスプリット1のパッチで開催の見込み", "deck": "12月16日開幕のスプリット2について、調整の時期と大会のパッチ版をまとめました。", "post": "⚡️ニュース⚡️\n【スプリット2調整は1月に延期か】\n\n🔹12月16日開幕のS31スプリット2の\n調整は去年と同様、1月へ延期される\n可能性あり\n（バトルパス/ランクのみ切り替え）\n\n🔹札幌開催ALGSはS31スプリット1\nのパッチで実施される見込み\n\nとかかな", "body": ["Xで投稿した速報を、記事にまとめました。ポイントは2つです。", "1つ目は、12月16日に始まるS31スプリット2の調整です。投稿では、去年と同じく調整が1月に延期される可能性があるとしています。その場合、スプリット2の開幕で切り替わるのはバトルパスとランクのみです。", "2つ目は、札幌で開催されるALGSです。大会はS31スプリット1のパッチで行われる見込みです。", "いずれも投稿者の見立てで、公式の発表ではありません。公式の情報が出たら、この記事を更新します。"]},
+  {id:"a1", cat:"リーク/噂", status:"未確認情報", date:"2026.12.06 18:20",
+   title:"新モード追加の噂。出回っている画像の真偽を確認中",
+   deck:"Xで話題になった画像について、確認できた点とできていない点を分けて整理しました。",
+   post:"次のアップデートに新モードが入るという画像が出回っています。出どころを調べています。",
+   body:["Xで先行して投稿した内容を、あらためて記事の形にまとめました。画像は複数のアカウントが共有していますが、最初の投稿者はまだ特定できていません。","現時点で確認できたのは、画像の解像度と形式が公式素材と異なる点です。公式の発表はなく、内容は未確認として扱います。","新しい情報が入り次第、この記事に追記します。"]},
+  {id:"a2", cat:"競技", date:"2026.12.06 12:05",
+   title:"週末の大会、注目チームと見どころを先に整理",
+   deck:"ブラケット発表後にXで集めた予想を、試合順に並べ直しました。",
+   post:"今週末の大会のブラケットが出ました。注目カードをまとめます。",
+   body:["投稿への返信で票が多かった3つのカードを取り上げます。直近の成績、組み合わせの相性、配信予定の順に説明します。","試合時間は変更される場合があります。最新の予定はスケジュールのページで確認できます。"]},
+  {id:"a3", cat:"リーク/噂", status:"未確認情報", date:"2026.12.05 20:40",
+   title:"データ解析で見つかった情報をどう読むか。信頼度の見分け方",
+   deck:"噂の記事で毎回使っている、確度の判断基準を公開します。",
+   post:"解析で見つかった情報は、そのまま事実として扱いません。判断基準を記事にします。",
+   body:["噂の記事では、情報の出どころ、過去の的中率、公式素材との一致の3点を確認しています。","確度が低い情報には「未確認情報」の表示をつけ、公式発表があった時点で外します。"]},
+  {id:"a4", cat:"競技", date:"2026.12.05 09:15",
+   title:"先週の大会を振り返る。決勝の流れを投稿から再構成",
+   deck:"試合中に連投した実況を、時系列の記事にまとめました。",
+   post:"決勝の最終ラウンド、ここから順位が大きく動きました。流れを書いていきます。",
+   body:["実況で投稿した内容に、試合後に確認した数字を加えて再構成しました。勝負が動いた場面を、時間の順に説明します。"]}
+];
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function badge(a){return a.status?'<span class="badge">'+esc(a.status)+'</span>':''}
+function postCard(handle,text,when,name){
+  var h=handle||ME.handle, n=name||ME.name;
+  return '<div class="xpost"><div class="who"><div class="avatar">'+esc((h.replace("@","")[0]||"A").toUpperCase())+'</div><div><b>'+esc(n)+'</b><span>'+esc(h)+'</span></div><span class="x" aria-label="X">X</span></div><p>'+esc(text)+'</p><time>'+esc(when||"")+'</time></div>';
+}
+function adBlock(kind,label){
+  return '<div class="ad '+kind+'" role="complementary" aria-label="広告"><div><b>広告</b>'+esc(label)+'</div></div>';
+}
+function articleHTML(a){
+  var paras=a.body.map(function(p){return '<p>'+esc(p)+'</p>'}).join("");
+  var first=a.body.length>1?'<p>'+esc(a.body[0])+'</p>':'';
+  var rest=a.body.length>1?a.body.slice(1).map(function(p){return '<p>'+esc(p)+'</p>'}).join(""):paras;
+  return '<div class="tag">'+esc(a.cat)+badge(a)+'</div><h1>'+esc(a.title)+'</h1>'+
+    '<div class="meta">'+esc(a.date)+' ・ 文 '+esc(ME.name)+(a.sample?'<span class="sample">サンプル</span>':'')+'</div>'+
+    postCard(a.handle,a.post,a.date,a.name)+
+    '<div class="body">'+first+adBlock("feed","記事中広告（336×280 / レスポンシブ）")+rest+'</div>';
+}
+
+function viewHome(cat){
+  var list=ARTICLES.filter(function(a){return !cat||a.cat===cat});
+  if(!list.length){return '<p class="meta">このカテゴリの記事はまだありません。</p>'}
+  var lead=list[0], others=list.slice(1);
+  var latest=ARTICLES.map(function(a){return '<li><a href="#'+a.id+'"><span class="meta">'+esc(a.date)+' ・ '+esc(a.cat)+'</span><span class="t">'+esc(a.title)+'</span></a></li>'}).join("");
+  var cards=others.map(function(a){return '<a class="card" href="#'+a.id+'"><span class="tag">'+esc(a.cat)+badge(a)+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.deck)+'</p><span class="meta">'+esc(a.date)+(a.sample?'<span class="sample">サンプル</span>':'')+'</span></a>'}).join("");
+  return '<section class="top"><article class="lead"><span class="tag">'+esc(lead.cat)+badge(lead)+(lead.sample?'<span class="sample">サンプル</span>':'')+'</span><h1><a href="#'+lead.id+'">'+esc(lead.title)+'</a></h1><p class="deck">'+esc(lead.deck)+'</p>'+postCard(lead.handle,lead.post,lead.date,lead.name)+'</article>'+
+    '<aside class="rail"><div><h2>最新の記事</h2><ul class="latest">'+latest+'</ul></div>'+adBlock("rect","サイドバー広告（300×250）")+'</aside></section>'+
+    adBlock("leader","ヘッダー下広告（728×90 / モバイルは320×100）")+
+    (cards?'<section class="sec"><h2>その他の記事</h2><div class="grid">'+cards+'</div></section>':'');
+}
+
+function viewArticle(a){
+  return '<div class="article"><a class="back" href="#">← トップへ戻る</a>'+articleHTML(a)+'</div>'+adBlock("leader","記事下広告（728×90）");
+}
+
+/* compose view */
+var DRAFT={"handle": "@Osatou_Apex", "post": "⚡️ニュース⚡️\n【スプリット2調整は1月に延期か】\n\n🔹12月16日開幕のS31スプリット2の\n調整は去年と同様、1月へ延期される\n可能性あり\n（バトルパス/ランクのみ切り替え）\n\n🔹札幌開催ALGSはS31スプリット1\nのパッチで実施される見込み\n\nとかかな", "title": "S31スプリット2の調整は1月に延期か。札幌ALGSはスプリット1のパッチで開催の見込み", "cat": "リーク/噂", "status": "未確認情報", "body": "Xで投稿した速報を、記事にまとめました。ポイントは2つです。\n\n1つ目は、12月16日に始まるS31スプリット2の調整です。投稿では、去年と同じく調整が1月に延期される可能性があるとしています。その場合、スプリット2の開幕で切り替わるのはバトルパスとランクのみです。\n\n2つ目は、札幌で開催されるALGSです。大会はS31スプリット1のパッチで行われる見込みです。\n\nいずれも投稿者の見立てで、公式の発表ではありません。公式の情報が出たら、この記事を更新します。"};
+function viewCompose(){
+  var cats=["リーク/噂","競技"].map(function(c){return '<option'+(c===DRAFT.cat?' selected':'')+'>'+c+'</option>'}).join("");
+  return '<h2 class="pg">Xの投稿を記事にする</h2><div class="compose"><div class="form">'+
+   '<label for="f-handle">Xのアカウント名<input id="f-handle" value="'+esc(DRAFT.handle)+'"></label>'+
+   '<label for="f-post">投稿の本文<textarea id="f-post">'+esc(DRAFT.post)+'</textarea><span class="hint">Xの投稿をここに貼り付けます。</span></label>'+
+   '<label for="f-title">記事の見出し<input id="f-title" value="'+esc(DRAFT.title)+'"></label>'+
+   '<label for="f-cat">カテゴリ<select id="f-cat">'+cats+'</select></label>'+
+   '<label for="f-status">情報の確度<select id="f-status"><option value="">公式発表・確認済み</option><option value="未確認情報"'+(DRAFT.status?' selected':'')+'>未確認情報（噂・リーク）</option></select></label>'+
+   '<label for="f-body">記事の本文<textarea id="f-body" style="min-height:180px">'+esc(DRAFT.body)+'</textarea><span class="hint">空行で段落を分けます。広告は最初の段落のあとに自動で入ります。</span></label>'+
+   '</div><div class="preview"><div class="label">プレビュー</div><div class="article" id="pv"></div></div></div>';
+}
+function renderPreview(){
+  DRAFT.handle=document.getElementById("f-handle").value;
+  DRAFT.post=document.getElementById("f-post").value;
+  DRAFT.title=document.getElementById("f-title").value;
+  DRAFT.cat=document.getElementById("f-cat").value;
+  DRAFT.status=document.getElementById("f-status").value;
+  DRAFT.body=document.getElementById("f-body").value;
+  var paras=DRAFT.body.split(/\n\s*\n/).map(function(s){return s.trim()}).filter(Boolean);
+  var d=new Date(), pad=function(n){return String(n).padStart(2,"0")};
+  var date=d.getFullYear()+"."+pad(d.getMonth()+1)+"."+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes());
+  document.getElementById("pv").innerHTML=articleHTML({cat:DRAFT.cat,status:DRAFT.status,title:DRAFT.title||"（見出しを入力）",date:date,handle:DRAFT.handle,name:DRAFT.handle.replace("@",""),post:DRAFT.post||"（投稿を貼り付け）",body:paras.length?paras:["（本文を入力）"]});
+}
+
+var SCHEDULE=[
+  {d:0,h:20,m:0,t:"オンライン大会 予選 第1ラウンド",ty:"競技"},
+  {d:0,h:22,m:0,t:"アップデート配信（予定）",ty:"配信"},
+  {d:1,h:12,m:0,t:"公式ストリーム",ty:"配信"},
+  {d:1,h:19,m:30,t:"オンライン大会 予選 第2ラウンド",ty:"競技"},
+  {d:2,h:21,m:0,t:"週末大会 決勝",ty:"競技"}
+];
+var timer=null;
+function two(n){return String(n).padStart(2,"0")}
+function evAt(e){var x=new Date();x.setDate(x.getDate()+e.d);x.setHours(e.h,e.m,0,0);return x}
+function viewSchedule(){
+  var now=new Date(), labels=["今日","明日","明後日"], out="";
+  for(var d=0;d<3;d++){
+    var rows=SCHEDULE.filter(function(e){return e.d===d}).map(function(e){
+      return '<div class="row'+(evAt(e)<now?' past':'')+'"><span class="tm">'+two(e.h)+':'+two(e.m)+'</span><span>'+esc(e.t)+'</span><span class="ty">'+esc(e.ty)+'</span></div>';
+    }).join("");
+    if(rows){out+='<section class="day"><h3>'+labels[d]+'</h3>'+rows+'</section>'}
+  }
+  return '<h2 class="pg">スケジュール</h2>'+
+    '<section class="day" style="margin-top:0"><h3>投稿から拾った日程</h3>'+
+    '<div class="row"><span class="tm">12/16</span><span>S31 スプリット2 開幕</span><span class="ty">投稿より</span></div>'+
+    '<div class="row"><span class="tm">1月</span><span>スプリット2の調整が延期される可能性（バトルパス/ランクのみ切り替え）'+badge({status:"未確認情報"})+'</span><span class="ty">投稿より</span></div>'+
+    '<div class="row"><span class="tm">未定</span><span>札幌開催ALGS（S31スプリット1のパッチで実施の見込み）'+badge({status:"未確認情報"})+'</span><span class="ty">投稿より</span></div></section>'+
+    '<p class="meta" style="margin:28px 0 12px">以下はサンプルの予定です。<span class="sample">サンプル</span></p>'+
+    '<div class="next"><div><div class="lbl">NEXT EVENT</div><div class="nm" id="nx-name"></div></div><div class="count" id="cd">--:--:--</div></div>'+
+    out+adBlock("leader","スケジュール下広告（728×90）");
+}
+function startCount(){
+  function tick(){
+    var now=new Date(), nx=null;
+    SCHEDULE.forEach(function(e){var t=evAt(e);if(t>now&&(!nx||t<nx.t)){nx={t:t,e:e}}});
+    var nm=document.getElementById("nx-name"), cd=document.getElementById("cd");
+    if(!nm||!cd){return}
+    if(!nx){nm.textContent="予定されているイベントはありません";cd.textContent="--:--:--";return}
+    var s=Math.floor((nx.t-now)/1000);
+    nm.textContent=nx.e.t;
+    cd.textContent=two(Math.floor(s/3600))+":"+two(Math.floor(s%3600/60))+":"+two(s%60);
+  }
+  tick();timer=setInterval(tick,1000);
+}
+
+var CATS={"cat-leak":"リーク/噂","cat-comp":"競技"};
+function route(){
+  var h=location.hash.replace("#",""), v=document.getElementById("view");
+  ARTICLES.forEach(function(a){if(a.sample===undefined){a.sample=true}});
+  if(timer){clearInterval(timer);timer=null}
+  if(h==="schedule"){
+    v.innerHTML=viewSchedule();startCount();
+  }else if(h==="compose"){
+    v.innerHTML=viewCompose();
+    ["f-handle","f-post","f-title","f-cat","f-status","f-body"].forEach(function(id){document.getElementById(id).addEventListener("input",renderPreview)});
+    renderPreview();
+  }else{
+    var a=ARTICLES.filter(function(x){return x.id===h})[0];
+    v.innerHTML=a?viewArticle(a):viewHome(CATS[h]||null);
+  }
+  window.scrollTo(0,0);
+}
+(function(){
+  var d=new Date(), w=["日","月","火","水","木","金","土"][d.getDay()];
+  document.getElementById("today").textContent=d.getFullYear()+"."+(d.getMonth()+1)+"."+d.getDate()+" ("+w+")";
+  window.addEventListener("hashchange",route);
+  route();
+})();
+</script>
+</body>
+</html>
