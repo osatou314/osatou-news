@@ -24,7 +24,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* masthead */
-.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 14px;border-bottom:2px solid var(--ink)}
+.mast{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 14px;border-bottom:2px solid var(--ink)}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:clamp(24px,7vw,34px);letter-spacing:.06em;line-height:1;flex-wrap:wrap}
 .logo .mark{width:48px;height:48px;border-radius:50%;flex:none;object-fit:cover;border:2px solid var(--ink);background:#bfeaf3}
 .logo .sub{font-family:var(--font-body);font-size:12px;font-weight:500;letter-spacing:0;color:var(--muted);align-self:flex-end;padding-bottom:3px}
@@ -32,6 +32,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;flex-wrap:nowrap;margin-bottom:24px;overflow-x:auto;background:var(--navbg);border:1px solid var(--navline)}
 nav a,nav button{flex:1 0 auto;text-align:center;padding:10px 14px;font-size:14px;font-weight:700;border:0;border-right:1px solid var(--navline);background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
 nav a:last-child{border-right:0}
+nav a[aria-current="page"]{box-shadow:inset 0 -5px 0 #fff}
 nav a:hover,nav button:hover{background:var(--navhov)}
 
 .tag{display:inline-block;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
@@ -158,6 +159,14 @@ mark{background:var(--accent);color:var(--accent-ink);border-radius:2px;padding:
 .card p{margin:0;color:var(--muted);font-size:14px}
 .sec{margin-top:36px}
 .feed{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;align-content:start;min-width:0}
+.acard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.acard:hover{border-color:var(--accent)}
+.acard:hover h3{color:var(--accent)}
+.acard .thumb{border-radius:0}
+.acard .ab{display:grid;gap:8px;padding:14px 16px 16px;align-content:start}
+.acard h3{margin:0;font-size:17px;line-height:1.5;text-wrap:balance}
+.acard p{margin:0;color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .feed .article{max-width:none;margin:0}
 .feed-item{scroll-margin-top:64px}
 .feed-item + .feed-item{margin-top:48px;padding-top:32px;border-top:2px solid var(--ink)}
@@ -248,7 +257,7 @@ var ARTICLES = [
   {"id": "a4", "cat": "ニュース", "status": "PRを含む", "sample": false, "date": "2026.12.10 19:15", "handle": "@Osatou_Apex", "name": "Osatou_Apex", "title": "ネッシーのフィギュアマーカー クリアverが1月に販売。全5種、各400円", "deck": "「ネッシーがいっぱい フィギュアマーカー クリアver」の販売時期、種類、予約の情報をまとめました。", "post": "【ネッシーガチャが来月販売！】\n🗓️1月販売開始\n\nフィギュアマーカークリアver\n・5種類　各400円\n\n#PR 楽天では全5種セット予約開始\n🔗https://a.r10.to/h5dliJ 2,180円", "body": ["Xで投稿した、ネッシーのガチャ情報を記事にしました。この記事には、PR（広告）のリンクを含みます。", "「ネッシーがいっぱい フィギュアマーカー クリアver」が、1月に販売開始の予定です。全5種で、1回400円です。", {"img": "news-nessie.jpg", "alt": "ネッシーがいっぱい フィギュアマーカー クリアverの商品画像。透明感のあるネッシーのフィギュアマーカーが並んでいる", "credit": "画像：Muzzle（© 2026 Electronic Arts Inc.）"}, "色は、クリアブルー、クリアピンク、クリアイエロー、クリアホワイトに、緑色の1種を加えた5種です。カニカンとシリコンマーカーがついていて、大きさは約30mmです。", "画像は、開発中のものです。実際の商品とは、デザインが変わる場合があります。", {"h": "全5種セットの予約"}, "楽天では、全5種セットの予約が始まっています。価格は、投稿の時点で2,180円です。", {"btn": {"url": "https://a.r10.to/h5dliJ", "label": "楽天で全5種セットを見る"}}, "価格や在庫は、変わることがあります。購入の前に、販売ページで確認してください。"]},
   {"id": "a3", "cat": "リーク/噂", "status": "未確認情報", "sample": false, "date": "2026.12.10 19:10", "handle": "@Osatou_Apex", "name": "Osatou_Apex", "title": "シーズン31のランク報酬が判明か。配布は2月10日の見込み", "deck": "リークされたシーズン31のランク報酬の画像と、配布日の情報をまとめました。", "post": "【シーズン31のランク報酬！】\n🗓️2月10日配布", "body": ["Xで投稿したシーズン31のランク報酬の情報を、記事にしました。内容は公式の発表ではなく、リークの段階です。", "ランク報酬の配布日は、2月10日とされています。", {"img": "news-s31-rank.jpg", "alt": "シーズン31のランク報酬とみられる画像。ダイヤモンド、マスター、プレデターのランクバッジなどが並んでいる", "credit": "画像：リーク情報より"}, "画像には、ダイヤモンド、マスター、プレデターのランクバッジと、それぞれに合わせたデザインの報酬とみられるものが写っています。実際の内容は、公式の発表で確認してください。", "公式の情報が出たら、この記事を更新します。"]},
   {"id": "a2", "cat": "リーク/噂", "status": "未確認情報", "sample": false, "date": "2026.12.08 16:30", "handle": "@Osatou_Apex", "name": "Osatou_Apex", "url": "https://x.com/Osatou_Apex/status/2128340950795882978", "title": "S31スプリット2のリーク・噂まとめ。12月16日3時開幕、1月に5体のレジェンドを調整か", "deck": "調整されるレジェンド、旧プレステージスキンの軌道、イベント情報を、噂とリークの範囲でまとめました。", "post": "⚡S31 スプリット2⚡️\n【リーク & 噂まとめ！】\n🗓️12月16日3時開幕\n\n■調整予定のレジェンド（1月実施）\n・オルター\n・ヴァンテージ\n・シア\n・ワットソン\n・ランパート\n\n🔹旧プレステージスキン 軌道実装\n\n■イベント情報\n・クリプト プレステージスキン\n・ウィンターエクスプレス\n・クワッズモード\n\n※全て公式情報ではありません\nあくまで噂やリーク段階の情報です", "body": ["Xで投稿したS31スプリット2のリーク・噂まとめを、記事にしました。内容はすべて公式情報ではなく、噂やリークの段階です。", "スプリット2は、12月16日3時の開幕とされています。調整されるレジェンドは、オルター、ヴァンテージ、シア、ワットソン、ランパートの5体で、実施は1月とされています。", {"h": "バトルパスとオルター"}, "バトルパスには、マギーとバリスティックが入るとされています。ウィングマンのリアクティブスキンも含まれます。", "オルターは、現在のLv2パークが両方とも削除されます。リンコンと調査ビーコンが使えなくなるとされています。新しいLv2パークは、ウルトのテレポート範囲の拡大と、ウルト使用後の回復面の強化の2つです。", {"img": "news-s31-1.jpg", "alt": "S31スプリット2のリーク情報。バトルパスの内容と、オルターのパーク調整をまとめた画像", "credit": "画像：@Osatou_Apex の投稿より"}, {"h": "ヴァンテージ、シア、ワットソン"}, "ヴァンテージは、現在のLv2右（インプルーブマーク）が削除され、Lv3右（スナイパーカバー）に変更されます。Lv3右には、新しいパークも追加されます。", "シアは弱体化とされています。調整されるパークは、Lv2のラスティングビート、Lv3のホームベースとスプリットフォーカスです。ワットソンは、Lv2左のヘルプイズヒアが調整されます。", {"img": "news-s31-2.jpg", "alt": "ヴァンテージ、シア、ワットソンのパーク調整をまとめた画像", "credit": "画像：@Osatou_Apex の投稿より"}, {"h": "ランパートと旧プレステージスキン"}, "ランパートは、Lv2左のコンバット・リザーブが調整されます。あわせて、旧プレステージスキンのダイブ軌道が実装されるとされています。対象は、ブラハ、レイス、バンガ、コースティックです。", {"img": "news-s31-3.jpg", "alt": "ランパートのパーク調整と、旧プレステージスキンのダイブ軌道をまとめた画像", "credit": "画像：@Osatou_Apex の投稿より"}, {"h": "イベントとマップ"}, "イベントは、クリプトのプレステージスキンイベント、ウィンターエクスプレス、クワッズモードとされています。マップローテーションには、ストームポイントが入ります。", {"img": "news-s31-4.jpg", "alt": "イベント情報とマップローテーションをまとめた画像", "credit": "画像：@Osatou_Apex の投稿より"}, "いずれも公式の発表ではありません。公式の情報が出たら、この記事を更新します。"], "thumb": "news-s31-1.jpg"},
-  {"id": "a1", "cat": "競技", "date": "2026.12.07 21:30", "handle": "@Osatou_Apex", "name": "Osatou_Apex", "sample": false, "title": "Year 6 Championship（札幌）は2027年1月28日から。40チームが出場、賞金総額は200万ドル", "deck": "開催日、会場、出場チーム数、賞金総額、グループ分けと試合の組み合わせをまとめました。", "post": "Year 6 Championship（札幌）2027年1月28日(木)〜1月31日(日)、大和ハウス プレミストドームで開催予定（40チーム出場、賞金総額200万ドル）", "body": ["Xで投稿した大会情報を、記事にまとめました。", "Year 6 Championshipは、2027年1月28日(木)から1月31日(日)までの4日間、札幌の大和ハウス プレミストドームで開催される予定です。", "出場チームは40、賞金総額は200万ドルです。", {"h": "グループと試合日程"}, "出場する40チームは、A〜Dの4グループに分かれます。グループ分けは、上の表のとおりです。", {"img": "news-y6-groups.png", "alt": "Year 6 Championshipのグループ分け表。Group AからGroup Dまで、各10チームの名前が並んでいる", "credit": "画像：@xxx69f1 の投稿より"}, "試合の組み合わせと時刻は、次のとおりです。", {"list": ["1月28日(木) 13:00　A対B、C対D", "1月28日(木) 17:00　B対D、A対C", "1月29日(金) 13:00　B対C", "1月29日(金) 17:15　A対D"]}, "日程や出場チームは、変更される場合があります。最新の情報は、公式の案内で確認してください。"], "url": false, "source": {"label": "@xxx69f1 の投稿（X）", "url": "https://x.com/xxx69f1/status/2125361021078675545"}},
+  {"id": "a1", "cat": "競技", "date": "2026.12.07 21:30", "handle": "@Osatou_Apex", "name": "Osatou_Apex", "sample": false, "title": "Year 6 Championship（札幌）は2027年1月28日から。40チームが出場、賞金総額は200万ドル", "deck": "開催日、会場、出場チーム数、賞金総額、グループ分けと試合の組み合わせをまとめました。", "post": "Year 6 Championship（札幌）2027年1月28日(木)〜1月31日(日)、大和ハウス プレミストドームで開催予定（40チーム出場、賞金総額200万ドル）", "body": ["Xで投稿した大会情報を、記事にまとめました。", "Year 6 Championshipは、2027年1月28日(木)から1月31日(日)までの4日間、札幌の大和ハウス プレミストドームで開催される予定です。", "出場チームは40、賞金総額は200万ドルです。", {"h": "グループと試合日程"}, "出場する40チームは、A〜Dの4グループに分かれます。グループ分けは、上の表のとおりです。", {"img": "news-y6-teams.jpg", "alt": "ALGS Year 6 Championshipの参加チーム一覧。Group AからGroup Dまで、各10チームの名前が並んでいる", "credit": "画像：ALGS Year 6 Championship 参加チーム一覧"}, "試合の組み合わせと時刻は、次のとおりです。", {"list": ["1月28日(木) 13:00　A対B、C対D", "1月28日(木) 17:00　B対D、A対C", "1月29日(金) 13:00　B対C", "1月29日(金) 17:15　A対D"]}, "日程や出場チームは、変更される場合があります。最新の情報は、公式の案内で確認してください。"], "url": false, "source": {"label": "@xxx69f1 の投稿（X）", "url": "https://x.com/xxx69f1/status/2125361021078675545"}},
   {"id": "a0", "url": "https://x.com/Osatou_Apex/status/2129063371710644234", "cat": "ニュース", "status": "未確認情報", "date": "2026.12.06 22:20", "handle": "@Osatou_Apex", "name": "Osatou_Apex", "sample": false, "title": "S31スプリット2の調整は1月に延期か。札幌ALGSはスプリット1のパッチで開催の見込み", "deck": "12月16日開幕のスプリット2について、調整の時期と大会のパッチ版をまとめました。", "post": "⚡️ニュース⚡️\n【スプリット2調整は1月に延期か】\n\n🔹12月16日開幕のS31スプリット2の\n調整は去年と同様、1月へ延期される\n可能性あり\n（バトルパス/ランクのみ切り替え）\n\n🔹札幌開催ALGSはS31スプリット1\nのパッチで実施される見込み", "body": ["Xで投稿した速報を、記事にまとめました。ポイントは2つです。", "1つ目は、12月16日に始まるS31スプリット2の調整です。投稿では、去年と同じく調整が1月に延期される可能性があるとしています。その場合、スプリット2の開幕で切り替わるのはバトルパスとランクのみです。", "2つ目は、札幌で開催されるALGSです。大会はS31スプリット1のパッチで行われる見込みです。", {"img": "news-algs-sapporo.jpg", "alt": "札幌で開催されたALGS Championshipの会場。ステージ中央にApex Legendsのロゴが映っている", "credit": "画像：ALGS Championship 札幌の会場（© Electronic Arts / Respawn Entertainment）"}, "いずれも投稿者の見立てで、公式の発表ではありません。公式の情報が出たら、この記事を更新します。"], "hero": {"img": "news-apex-keyart.jpg", "alt": "Apex Legendsのキービジュアル", "credit": "画像：Apex Legends（© Electronic Arts / Respawn Entertainment）"}}
 ];
 
@@ -307,6 +316,17 @@ function viewHome(cat){
   var list=ARTICLES.filter(function(a){return !cat||a.cat===cat});
   if(!list.length){return '<p class="meta">このカテゴリの記事はまだありません。</p>'}
   var latest=ARTICLES.map(function(a){return '<li><a href="#'+esc(a.id)+'" data-jump="'+esc(a.id)+'"><span class="meta">'+esc(a.date)+' ・ '+esc(a.cat)+'</span><span class="t">'+esc(a.title)+'</span></a></li>'}).join("");
+  if(!cat){
+    var cards=list.map(function(a){
+      var lead=a.hero||null;
+      if(!lead){for(var k=0;k<a.body.length;k++){var b=a.body[k];if(typeof b==="object"&&b.img){lead=b;break}}}
+      var src=lead?(typeof lead==="string"?lead:lead.img):"";
+      return '<a class="acard" href="#'+esc(a.id)+'">'+(src?'<img class="thumb" src="'+esc(src)+'" alt="" loading="lazy">':'')+
+        '<div class="ab"><div class="tag">'+esc(a.cat)+badge(a)+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.deck||"")+'</p><span class="meta">'+esc(a.date)+'</span></div></a>';
+    }).join("");
+    return '<section class="top"><div class="cards">'+cards+'</div><aside class="rail"><div><h2>最新の記事</h2><ul class="latest">'+ARTICLES.map(function(a){return '<li><a href="#'+esc(a.id)+'"><span class="meta">'+esc(a.date)+' ・ '+esc(a.cat)+'</span><span class="t">'+esc(a.title)+'</span></a></li>'}).join("")+'</ul></div>'+adBlock("rect","サイドバー広告（300×250）")+'</aside></section>'+
+      adBlock("leader","フィード下広告（728×90）");
+  }
   var feed=list.map(function(a){return '<article class="article feed-item" id="post-'+esc(a.id)+'">'+articleHTML(a,true)+'</article>'}).join("");
   return '<section class="top"><div class="feed">'+feed+'</div><aside class="rail"><div><h2>最新の記事</h2><ul class="latest">'+latest+'</ul></div>'+adBlock("rect","サイドバー広告（300×250）")+'</aside></section>'+
     adBlock("leader","フィード下広告（728×90）");
@@ -462,6 +482,14 @@ function route(){
     v.innerHTML=a?viewArticle(a):viewHome(CATS[h]||null);
     if(!a){setupJumps()}
   }
+  var cur=h;
+  if(!h||h==="")cur="";
+  var ar=ARTICLES.filter(function(x){return x.id===h})[0];
+  if(ar){cur="";Object.keys(CATS).forEach(function(k){if(CATS[k]===ar.cat)cur=k})}
+  Array.prototype.forEach.call(document.querySelectorAll("nav a"),function(l){
+    var t=l.getAttribute("href").replace("#","");
+    if(t===cur){l.setAttribute("aria-current","page")}else{l.removeAttribute("aria-current")}
+  });
   window.scrollTo(0,0);
 }
 (function(){
